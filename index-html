@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Portal</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #fafafa; }
+        .container { text-align: center; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); width: 90%; max-width: 500px; margin-bottom: 20px; }
+        input[type="text"] { width: 100%; padding: 14px; font-size: 16px; border: 1px solid #e0e0e0; border-radius: 6px; box-sizing: border-box; margin-bottom: 20px; outline: none; }
+        button { display: block; padding: 14px 30px; font-size: 16px; background: #0070f3; color: white; border: none; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; box-sizing: border-box;}
+        .bot-btn { padding: 12px 30px; font-size: 16px; background: #1a1a1a; color: white; border: none; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 10px; }
+        #result-link { margin-top: 25px; padding: 15px; background: #f0f7ff; border: 1px solid #bae7ff; border-radius: 6px; display: none; word-break: break-all; font-size: 16px; }
+        #assignment-banner { display: none; margin-bottom: 10px; color: #666; font-size: 14px; font-weight: bold; background: #e6ffed; padding: 8px 20px; border-radius: 20px; border: 1px solid #b7eb8f; }
+    </style>
+</head>
+<body>
+    <div id="assignment-banner"></div>
+    
+    <div class="container">
+        <h2 id="search-title">Resource Search</h2>
+        <input type="text" id="urlInput" placeholder="Type website link here (e.g. wikipedia.org)..." autocomplete="off">
+        <button id="searchBtn">Search</button>
+    </div>
+
+    <div class="container">
+        <h2>Proxy Clone Bot</h2>
+        <p style="color: #666; font-size: 14px;">Click below to instantly generate a completely new web link that mirrors this exact searchbar.</p>
+        <button class="bot-btn" onclick="generateClone()">🤖 Generate New Educational Link</button>
+        <div id="result-link"></div>
+    </div>
+
+    <script>
+        // Check if loading an active assignment disguised parameter path
+        const urlParams = new URLSearchParams(window.location.search);
+        const activeAssignment = urlParams.get('assignment');
+        if (activeAssignment) {
+            const banner = document.getElementById('assignment-banner');
+            banner.style.display = "block";
+            banner.innerText = '📚 Active Session: ' + activeAssignment.toUpperCase();
+            document.getElementById('search-title').innerText = "Workspace Database Search";
+        }
+
+        document.getElementById('searchBtn').onclick = function() {
+            let target = document.getElementById('urlInput').value.trim();
+            if (!target) return;
+
+            if (!target.includes('.')) {
+                target = 'https://google.com' + encodeURIComponent(target);
+            } else {
+                target = target.replace(/^(https?:\\/\\/)?(www\\.)?/, '');
+                target = 'https://' + target;
+            }
+
+            // High-speed unrestricted open proxy node pipeline to scrape page source
+            const proxyGateway = "https://allorigins.win" + encodeURIComponent(target);
+
+            // Open the blank canvas window instantly to bypass popup security layers
+            const newWindow = window.open('about:blank', '_blank');
+            if (!newWindow) {
+                alert('Pop-up blocked! Enable permissions for local file pages in Opera.');
+                return;
+            }
+
+            // Write an unblockable, full-screen frame layout into the about:blank window frame 
+            newWindow.document.open();
+            newWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Workspace Viewer</title>
+                    <style>
+                        html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; }
+                        iframe { width: 100%; height: 100%; border: none; margin: 0; padding: 0; }
+                    </style>
+                </head>
+                <body>
+                    <iframe src="${proxyGateway}"></iframe>
+                </body>
+                </html>
+            `);
+            newWindow.document.close();
+        };
+        
+        function generateClone() {
+            const div = document.getElementById('result-link');
+            div.style.display = "block";
+            
+            const subs = ['algebra-workbook', 'geometry-proofs', 'calculus-limits', 'history-archive', 'literature-notes', 'chemistry-lab', 'biology-cells'];
+            const randomSubject = subs[Math.floor(Math.random() * subs.length)] + '-' + Math.floor(1000 + Math.random() * 9000);
+            
+            // Decentralized Host Hash Tracker mapping algorithm
+            const currentUrl = window.location.origin + window.location.pathname;
+            const newLink = currentUrl + '?assignment=' + randomSubject;
+            
+            div.innerHTML = '<strong>New Link Created!</strong><br><br><a href="' + newLink + '" target="_self" style="color: #0070f3; font-weight: bold;">' + newLink + '</a>';
+        }
+    </script>
+</body>
+</html>
